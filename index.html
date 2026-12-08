@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Denisss! ♡</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <audio id="bgMusic" src="music/music.mp3" loop preload="auto"></audio>
+  <button id="musicButton" class="music-button" onclick="toggleMusic()">♫</button>
+
+  <div id="counter" class="page-counter">01 / 06</div>
+  <div id="confettiContainer"></div>
+
+  <div id="pageTransition" class="page-transition">
+    <div class="transition-text">Loading a little surprise for you</div>
+    <div class="loading-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <section id="home" class="page active">
+    <div class="content home-content">
+      <div class="gift-icon">🎁</div>
+      <p class="home-greeting">Haiii Denisss!</p>
+      <h1 class="home-big-title">Hari ini spesial<br />untuk kamu.</h1>
+      
+      <button class="main-btn home-btn" onclick="startSurprise()">Buka kejutan kamu (⁠ﾉ⁠◕⁠ヮ⁠◕⁠)⁠ﾉ⁠*⁠.⁠✧</button>
+    </div>
+  </section>
+
+  <section id="birthday" class="page">
+    <div class="content">
+      <h1 class="main-title">Happy Birthday!</h1>
+      <p class="small-title">9th December 2026</p>
+      <div class="birthday-decoration">🎂</div>
+      <p class="subtitle">Semoga hal baik terus berdatangan di hidupmu.</p>
+      <button class="main-btn" onclick="goTo('message')">Ada pesan buat kamu nih ☞</button>
+    </div>
+  </section>
+
+  <section id="message" class="page">
+    <div class="content">
+      <h2>A message for you ☟☟</h2>
+      <div class="message-text">
+        <p>Happy birthdayyy dennnnnnn!! gek ndang nggae ktp konooo.</p>
+        <p>Sepurane yaa lek aku onok salah, baik sengojo opo oraa. suwon wes gelem dadi konco seng temenan koncoo nde era ngeneki. aku lek ganok awmu sepi paleng den (gwech kan introvert) paleng nde kelas yo mek ngunu" tok, sementara lek mbe awmu onokk ae gebrakan e, seng ngene lah seng ngunu lahh, jiann raiso menengg.</p>
+        <p>Mandaro bar awmu umur 17 iki awmu tumbuh dadi denis seng josjisss emejingg, terus tumbuh dadi luwih apikk pokok e. tetep o dadi denis seng selalu ceria iku, seng selalu onokk ae tingkah e, seng gaiso meneng, pokok intine kacamata, EHH SALAHHHHH😭💔pokok intine tetep o dadi denis seng pribadine koyo ngene, seng elek elek dibuak, seng apik apik di pertahanno yawww(⁠✿⁠^⁠‿⁠^⁠).</p>
+        <p>Selalu eleng o ga kabeh are iso seneng nang uripmu, pasti onokk ae seng gak senengg, dadii lek misale onok are seng ngelirik awmu, sinis nang awmu, wes jok dipikir nemen, anggep en ae angin tok (anjay saatnya fadila memasakk). aku sebagai konco yo mek iso ngrungokno critomu, nulungi sak isone lek awmu butuh. sepurane lek aku dorong dadi konco seng apik gae awmu.</p>
+        <p>HAPPY SWEET SEVENTEEN YAAAA DENNNN!!<br>(terus eleng o lek awmu ndue konco nde mberpucungg⚠️!!!)</p>
+      </div>
+      <button class="main-btn" onclick="goTo('cake')">Lanjuttt ☞</button>
+    </div>
+  </section>
+
+  <section id="cake" class="page">
+    <div class="content">
+      <h1 class="page-title">MAKE A WISH</h1>
+      <p class="subtitle">Tutup mata, sebutkan keinginannya, dan tiup lilinnya.</p>
+      <div class="cake-container">
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+          <div class="candle-stick"></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <p id="cakeNote" class="cake-note">Buatlah keinginan sebelum lilinnya mati</p>
+      <button class="main-btn" onclick="blowCandle()">Tiup lilinnyaa! 💨✧</button>
+    </div>
+  </section>
+
+  <section id="memories" class="page gallery-page">
+    <div class="gallery-content">
+      <p class="subtitle" id="gallerySubtitle">Ada amplop buat kamu, coba dibuka (☆▽☆)</p>
+      <!-- AMPLOP KUNING -->
+      <div id="envelopeWrap" class="envelope-wrap">
+        <button class="envelope-btn" onclick="openEnvelope()">
+          <div class="envelope-yellow" id="envelopeYellow">
+            <div class="envelope-letter">💌<br><span>for Denisss</span></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-body"></div>
+          </div>
+          <p class="envelope-text">Ketuk amplopnyaa! <br> dan klik fotonyaaaaa✨</p>
+        </button>
+      </div>
+
+      <!-- FOTO-FOTO 21 -->
+      <div id="photoStack" class="photo-stack hidden">
+        <button class="photo-card photo-vertical" onclick="openPhoto(0)">
+          <img src="img/photo1.jpg" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">📷</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(1)">
+          <img src="img/photo2.jpg" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">📸</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(2)">
+          <img src="img/photo3.jpg" alt="Memory 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(3)">
+          <img src="img/photo4.jpg" alt="Memory 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(4)">
+          <img src="img/photo5.jpg" alt="Memory 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(5)">
+          <img src="img/photo6.jpg" alt="Memory 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(6)">
+          <img src="img/photo7.jpg" alt="Memory 7" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(7)">
+          <img src="img/photo8.jpg" alt="Memory 8" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(8)">
+          <img src="img/photo9.jpg" alt="Memory 9" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(9)">
+          <img src="img/photo10.jpg" alt="Memory 10" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(10)">
+          <img src="img/photo11.jpg" alt="Memory 11" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(11)">
+          <img src="img/photo12.jpg" alt="Memory 12" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(12)">
+          <img src="img/photo13.jpg" alt="Memory 13" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(13)">
+          <img src="img/photo14.jpg" alt="Memory 14" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(14)">
+          <img src="img/photo15.jpg" alt="Memory 15" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(15)">
+          <img src="img/photo16.jpg" alt="Memory 16" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(16)">
+          <img src="img/photo17.jpg" alt="Memory 17" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(17)">
+          <img src="img/photo18.jpg" alt="Memory 18" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(18)">
+          <img src="img/photo19.jpg" alt="Memory 19" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+        <button class="photo-card photo-vertical" onclick="openPhoto(19)">
+          <img src="img/photo20.jpg" alt="Memory 20" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-placeholder">🩵</div><p></p>
+        </button>
+      </div>
+      
+  <!-- AMPLOP 2 - AIB, BARU MUNCUL SETELAH FOTO BAGUS KEBUKA -->
+    <div id="aibWrap" class="envelope-wrap hidden" style="margin-top: 50px;">
+      <p style="color:#7397b4; font-size:14px; margin-bottom:10px;">Eitss orong mariiii...<br><b style="color:#c0392b;">⚠️ WARNINGGGGG!! ⚠️</b></p>
+      <button class="envelope-btn" onclick="openAibEnvelope()">
+        <div class="envelope-yellow aib-envelope" id="envelopeAib" style="background:#ff6b6b;">
+          <div class="envelope-letter">🙈<br> cilukkkk baaaaaa</div>
+          <div class="envelope-flap" style="background:#e74c3c;"></div>
+          <div class="envelope-body" style="background:#ff5252;"></div>
+        </div>
+        <p class="envelope-text">ojok dibukakk nko nyesell⚠️⚠️😏</p>
+      </button>
+    </div>
+
+    <!-- FOTO AIB -->
+    <div id="aibStack" class="photo-stack hidden">
+      <button class="photo-card photo-vertical" onclick="openAibPhoto(0)"><img src="img/aib1.jpg" alt="Aib 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+      <button class="photo-card photo-vertical" onclick="openAibPhoto(1)"><img src="img/aib2.jpg" alt="Aib 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+      <button class="photo-card photo-vertical" onclick="openAibPhoto(2)"><img src="img/aib3.jpg" alt="Aib 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+      <button class="photo-card photo-vertical" onclick="openAibPhoto(3)"><img src="img/aib4.jpg" alt="Aib 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+      <button class="photo-card photo-vertical" onclick="openAibPhoto(4)"><img src="img/aib5.jpg" alt="Aib 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+      <button class="photo-card photo-vertical" onclick="openAibPhoto(5)"><img src="img/aib6.jpg" alt="Aib 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+  <button class="photo-card photo-vertical" onclick="openAibPhoto(6)"><img src="img/aib7.jpg" alt="Aib 7" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+  <button class="photo-card photo-vertical" onclick="openAibPhoto(7)"><img src="img/aib8.jpg" alt="Aib 8" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+  <button class="photo-card photo-vertical" onclick="openAibPhoto(8)"><img src="img/aib9.jpg" alt="Aib 9" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+  <button class="photo-card photo-vertical" onclick="openAibPhoto(9)"><img src="img/aib10.jpg" alt="Aib 10" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+  <button class="photo-card photo-vertical" onclick="openAibPhoto(10)"><img src="img/aib11.jpg" alt="Aib 11" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+  <button class="photo-card photo-vertical" onclick="openAibPhoto(11)"><img src="img/aib12.jpg" alt="Aib 12" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+  <button class="photo-card photo-vertical" onclick="openAibPhoto(12)"><img src="img/aib13.jpg" alt="Aib 13" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><div class="photo-placeholder">🙈</div><p></p></button>
+</div>
+
+      <button id="memoriesNextBtn" class="main-btn memories-next hidden" onclick="goTo('ending')">Lanjuttt ☞</button>
+    </div>
+  </section>
+
+  <div class="photo-modal" id="photoModal" onclick="closePhoto(event)">
+    <div class="photo-modal-content">
+      <button class="modal-close" onclick="closePhoto(event)">×</button>
+      <img id="modalImage" src="" alt="Selected memory" />
+      <h3 id="modalTitle"></h3>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+  <section id="ending" class="page">
+    <div class="content">
+      <h1 class="main-title">Sekian Terimagajiiii✨☺️</h1>
+      <p class="description">I hope this little surprise make your birthday more meaningfull, i hope u like it and always be youself!! dont be insecure and always love yourself 💕💕</p>
+      <button class="main-btn" onclick="openWhatsApp()">☏</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+  </html>
